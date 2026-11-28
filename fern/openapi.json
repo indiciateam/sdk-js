@@ -3306,177 +3306,6 @@
         }
       }
     },
-    "/v1/search/intelligence/virustotal": {
-      "post": {
-        "operationId": "virusTotalIntelligence",
-        "tags": [
-          "intelligence"
-        ],
-        "summary": "VirusTotal File Intelligence",
-        "description": "Check VirusTotal verdicts for a file, URL, domain, or IP.",
-        "responses": {
-          "200": {
-            "description": "Search successful",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "entity": {
-                          "type": "string"
-                        },
-                        "files": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "string"
-                              },
-                              "clean_count": {
-                                "type": "number"
-                              },
-                              "detection_ratio": {
-                                "type": "string"
-                              },
-                              "file_name": {
-                                "type": "string"
-                              },
-                              "first_submission_date": {
-                                "type": "string"
-                              },
-                              "last_analysis_date": {
-                                "type": "string"
-                              },
-                              "malicious_count": {
-                                "type": "number"
-                              },
-                              "permalink": {
-                                "type": "string"
-                              },
-                              "reputation": {
-                                "type": "string"
-                              },
-                              "sha256": {
-                                "type": "string"
-                              },
-                              "suspicious_count": {
-                                "type": "number"
-                              },
-                              "total_engines": {
-                                "type": "number"
-                              },
-                              "undetected_count": {
-                                "type": "number"
-                              },
-                              "url": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "id"
-                            ]
-                          }
-                        },
-                        "query": {
-                          "type": "string"
-                        },
-                        "total_results": {
-                          "type": "number"
-                        },
-                        "search_stats": {
-                          "type": "object",
-                          "properties": {
-                            "clean": {
-                              "type": "number"
-                            },
-                            "malicious": {
-                              "type": "number"
-                            },
-                            "suspicious": {
-                              "type": "number"
-                            },
-                            "total": {
-                              "type": "number"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "entity",
-                        "files",
-                        "query",
-                        "total_results"
-                      ]
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "error": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "data",
-                    "success"
-                  ]
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Payment Required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "entity": {
-                    "enum": [
-                      "domains",
-                      "files",
-                      "ips",
-                      "urls"
-                    ]
-                  },
-                  "query": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "entity",
-                  "query"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/search/intelligence/web-dbs": {
       "post": {
         "operationId": "searchWebDatabases",
@@ -5999,25 +5828,63 @@
                           "type": "boolean"
                         },
                         "ip": {
-                          "type": "string"
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "limit": {
                           "type": "number"
                         },
+                        "maxResults": {
+                          "type": "number"
+                        },
                         "nextCursor": {
-                          "type": "string"
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "offset": {
                           "type": "number"
                         },
                         "pcKey": {
-                          "type": "string"
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "platform": {
-                          "type": "string"
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "query": {
-                          "type": "string"
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "results": {
                           "type": "array"
@@ -14744,6 +14611,61 @@
                             ]
                           }
                         },
+                        "activeDns": {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "number"
+                            },
+                            "hasMore": {
+                              "type": "boolean"
+                            },
+                            "records": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "aliases": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "firstSeen": {
+                                    "type": "string"
+                                  },
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "ip": {
+                                    "type": "string"
+                                  },
+                                  "lastSeen": {
+                                    "type": "string"
+                                  },
+                                  "asn": {
+                                    "type": "number"
+                                  },
+                                  "country": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "aliases",
+                                  "firstSeen",
+                                  "host",
+                                  "ip",
+                                  "lastSeen"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "count",
+                            "hasMore",
+                            "records"
+                          ]
+                        },
                         "cname": {
                           "type": "array",
                           "items": {
@@ -15881,183 +15803,6 @@
         }
       }
     },
-    "/v1/search/infrastructure/virustotal": {
-      "post": {
-        "operationId": "virusTotalContent",
-        "tags": [
-          "infrastructure"
-        ],
-        "summary": "VirusTotal Content Search",
-        "description": "Find files on VirusTotal that contain specific text.",
-        "responses": {
-          "200": {
-            "description": "Search successful",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "files": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "string"
-                              },
-                              "clean_count": {
-                                "type": "number"
-                              },
-                              "content_snippet": {
-                                "type": "string"
-                              },
-                              "detection_ratio": {
-                                "type": "string"
-                              },
-                              "file_name": {
-                                "type": "string"
-                              },
-                              "file_names": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "file_size": {
-                                "type": "number"
-                              },
-                              "file_type": {
-                                "type": "string"
-                              },
-                              "first_submission_date": {
-                                "type": "string"
-                              },
-                              "last_analysis_date": {
-                                "type": "string"
-                              },
-                              "malicious_count": {
-                                "type": "number"
-                              },
-                              "md5": {
-                                "type": "string"
-                              },
-                              "permalink": {
-                                "type": "string"
-                              },
-                              "reputation": {
-                                "type": "string"
-                              },
-                              "sha1": {
-                                "type": "string"
-                              },
-                              "sha256": {
-                                "type": "string"
-                              },
-                              "suspicious_count": {
-                                "type": "number"
-                              },
-                              "threat_names": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "total_engines": {
-                                "type": "number"
-                              },
-                              "undetected_count": {
-                                "type": "number"
-                              }
-                            },
-                            "required": [
-                              "id"
-                            ]
-                          }
-                        },
-                        "search_query": {
-                          "type": "string"
-                        },
-                        "total_results": {
-                          "type": "number"
-                        },
-                        "clean_files": {
-                          "type": "number"
-                        },
-                        "content_type": {
-                          "type": "string"
-                        },
-                        "malicious_files": {
-                          "type": "number"
-                        },
-                        "suspicious_files": {
-                          "type": "number"
-                        }
-                      },
-                      "required": [
-                        "files",
-                        "search_query",
-                        "total_results"
-                      ]
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "error": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "data",
-                    "success"
-                  ]
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Payment Required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "content": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "content"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/search/infrastructure/whois": {
       "post": {
         "operationId": "searchWhois",
@@ -16571,6 +16316,9 @@
                         },
                         "query": {
                           "type": "string"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -18255,139 +18003,6 @@
         }
       }
     },
-    "/v1/tools/intelx": {
-      "post": {
-        "operationId": "downloadIntelxFile",
-        "tags": [
-          "tools"
-        ],
-        "summary": "Download IntelX file",
-        "description": "Download a file from IntelX storage. Use storageId and bucket for a file, or systemId for a stealer log. Not all stealer logs are downloadable; failed requests still charge credits.",
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "data": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "success"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "bucket": {
-                        "enum": [
-                          "darknet.i2p",
-                          "darknet.tor",
-                          "documents.public.scihub",
-                          "dumpster",
-                          "dumpster.web.1",
-                          "dumpster.web.ssn",
-                          "leaks.logs",
-                          "leaks.private.general",
-                          "leaks.public.general",
-                          "leaks.public.wikileaks",
-                          "pastes",
-                          "patent.us",
-                          "usenet",
-                          "web.gov.ru",
-                          "web.public.af",
-                          "web.public.ams",
-                          "web.public.aq",
-                          "web.public.business",
-                          "web.public.cee",
-                          "web.public.cn",
-                          "web.public.com",
-                          "web.public.de",
-                          "web.public.eu",
-                          "web.public.gov",
-                          "web.public.info",
-                          "web.public.kp",
-                          "web.public.mea",
-                          "web.public.misc",
-                          "web.public.net",
-                          "web.public.nord",
-                          "web.public.oc",
-                          "web.public.org",
-                          "web.public.peer",
-                          "web.public.ru",
-                          "web.public.social",
-                          "web.public.tech",
-                          "web.public.we",
-                          "whois"
-                        ]
-                      },
-                      "storageId": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "bucket",
-                      "storageId"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "bucket": {
-                        "const": "leaks.logs"
-                      },
-                      "systemId": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "bucket",
-                      "systemId"
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/tools/link-resolver": {
       "post": {
         "operationId": "resolveLink",
@@ -18556,110 +18171,6 @@
                 },
                 "required": [
                   "url"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/tools/virustotal": {
-      "post": {
-        "operationId": "downloadVirusTotalFile",
-        "tags": [
-          "tools"
-        ],
-        "summary": "Download VirusTotal file",
-        "description": "Download a file from VirusTotal.",
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "string"
-                        },
-                        "size": {
-                          "type": "number"
-                        },
-                        "content": {
-                          "type": "string"
-                        },
-                        "contentType": {
-                          "type": "string"
-                        },
-                        "downloadUrl": {
-                          "type": "string"
-                        },
-                        "encoding": {
-                          "type": "string"
-                        },
-                        "expiresAt": {
-                          "type": "string"
-                        },
-                        "filename": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "id",
-                        "size"
-                      ]
-                    },
-                    "error": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "success"
-                  ]
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Payment Required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FailedResponse"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
                 ]
               }
             }
