@@ -513,6 +513,7 @@
                                   "phone",
                                   "pimeyes",
                                   "playstation",
+                                  "radar",
                                   "ransomware",
                                   "reddit",
                                   "reddit.search",
@@ -902,6 +903,7 @@
                               "pimeyes",
                               "playstation",
                               "portscan",
+                              "radar",
                               "ransomware",
                               "reddit",
                               "reddit.search",
@@ -1152,6 +1154,7 @@
                             "pimeyes",
                             "playstation",
                             "portscan",
+                            "radar",
                             "ransomware",
                             "reddit",
                             "reddit.search",
@@ -12250,19 +12253,6 @@
                             ]
                           }
                         },
-                        "sources": {
-                          "anyOf": [
-                            {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
                         "type": {
                           "enum": [
                             "comments",
@@ -12272,12 +12262,6 @@
                         "interactions": {
                           "type": "object",
                           "properties": {
-                            "caveats": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
-                            },
                             "counterparties": {
                               "type": "array",
                               "items": {
@@ -12298,12 +12282,6 @@
                             },
                             "limit": {
                               "type": "number"
-                            },
-                            "retrievedAt": {
-                              "type": "string"
-                            },
-                            "source": {
-                              "type": "string"
                             },
                             "status": {
                               "enum": [
@@ -12333,11 +12311,8 @@
                             }
                           },
                           "required": [
-                            "caveats",
                             "counterparties",
                             "limit",
-                            "retrievedAt",
-                            "source",
                             "status"
                           ]
                         },
@@ -12349,7 +12324,6 @@
                         "author",
                         "count",
                         "items",
-                        "sources",
                         "type"
                       ]
                     },
@@ -12491,34 +12465,6 @@
                             ]
                           }
                         },
-                        "provenance": {
-                          "type": "object",
-                          "properties": {
-                            "caveats": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
-                            },
-                            "retrievedAt": {
-                              "type": "string"
-                            },
-                            "source": {
-                              "type": "string"
-                            },
-                            "remaining": {
-                              "type": "number"
-                            },
-                            "tier": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "caveats",
-                            "retrievedAt",
-                            "source"
-                          ]
-                        },
                         "query": {
                           "type": "string"
                         }
@@ -12526,7 +12472,6 @@
                       "required": [
                         "count",
                         "items",
-                        "provenance",
                         "query"
                       ]
                     },
@@ -12620,34 +12565,6 @@
                             ]
                           }
                         },
-                        "provenance": {
-                          "type": "object",
-                          "properties": {
-                            "caveats": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
-                            },
-                            "retrievedAt": {
-                              "type": "string"
-                            },
-                            "source": {
-                              "type": "string"
-                            },
-                            "remaining": {
-                              "type": "number"
-                            },
-                            "tier": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "caveats",
-                            "retrievedAt",
-                            "source"
-                          ]
-                        },
                         "resolution": {
                           "type": "string"
                         },
@@ -12663,7 +12580,6 @@
                       },
                       "required": [
                         "points",
-                        "provenance",
                         "resolution",
                         "term"
                       ]
@@ -16687,6 +16603,883 @@
                         "tags",
                         "titleCount",
                         "titles"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/infrastructure/radar": {
+      "post": {
+        "operationId": "searchRadar",
+        "tags": [
+          "infrastructure"
+        ],
+        "summary": "Domain and network intelligence",
+        "description": "Get domain popularity rankings, or ASN details with BGP hijack/leak events, for a domain, IP address, or AS number.",
+        "responses": {
+          "200": {
+            "description": "Search successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "anomalies": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "endDate": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "locationCode": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "locationName": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "startDate": {
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "type": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "endDate",
+                                  "locationCode",
+                                  "locationName",
+                                  "startDate",
+                                  "status",
+                                  "type"
+                                ]
+                              }
+                            },
+                            "asn": {
+                              "type": "object",
+                              "properties": {
+                                "aka": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "asn": {
+                                  "type": "number"
+                                },
+                                "category": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "country": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "countryName": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "estimatedUsers": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "name": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "orgName": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "related": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "aka": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "asn": {
+                                        "type": "number"
+                                      },
+                                      "category": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "estimatedUsers": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "name": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "aka",
+                                      "asn",
+                                      "category",
+                                      "estimatedUsers",
+                                      "name"
+                                    ]
+                                  }
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "topUserLocations": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "users": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "code",
+                                      "name",
+                                      "users"
+                                    ]
+                                  }
+                                },
+                                "website": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "aka",
+                                "asn",
+                                "category",
+                                "country",
+                                "countryName",
+                                "estimatedUsers",
+                                "name",
+                                "orgName",
+                                "related",
+                                "source",
+                                "topUserLocations",
+                                "website"
+                              ]
+                            },
+                            "attacks": {
+                              "type": "object",
+                              "properties": {
+                                "l3Origin": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "value"
+                                    ]
+                                  }
+                                },
+                                "l7Origin": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "value"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "l3Origin",
+                                "l7Origin"
+                              ]
+                            },
+                            "hijacks": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "durationSeconds": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "endedAt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "hijackerAsn": {
+                                    "type": "number"
+                                  },
+                                  "hijackerCountry": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "hijackerName": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "number"
+                                  },
+                                  "isStale": {
+                                    "type": "boolean"
+                                  },
+                                  "onGoingCount": {
+                                    "type": "number"
+                                  },
+                                  "prefixes": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "startedAt": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "durationSeconds",
+                                  "endedAt",
+                                  "hijackerAsn",
+                                  "hijackerCountry",
+                                  "hijackerName",
+                                  "id",
+                                  "isStale",
+                                  "onGoingCount",
+                                  "prefixes",
+                                  "startedAt"
+                                ]
+                              }
+                            },
+                            "leaks": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "countries": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "detectedAt": {
+                                    "type": "string"
+                                  },
+                                  "endedAt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "finished": {
+                                    "type": "boolean"
+                                  },
+                                  "id": {
+                                    "type": "number"
+                                  },
+                                  "leakerAsn": {
+                                    "type": "number"
+                                  },
+                                  "leakerName": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "path": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "startedAt": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "countries",
+                                  "detectedAt",
+                                  "endedAt",
+                                  "finished",
+                                  "id",
+                                  "leakerAsn",
+                                  "leakerName",
+                                  "path",
+                                  "startedAt"
+                                ]
+                              }
+                            },
+                            "query": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "const": "network"
+                            }
+                          },
+                          "required": [
+                            "anomalies",
+                            "asn",
+                            "attacks",
+                            "hijacks",
+                            "leaks",
+                            "query",
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "anomalies": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "endDate": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "locationCode": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "locationName": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "startDate": {
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "type": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "endDate",
+                                  "locationCode",
+                                  "locationName",
+                                  "startDate",
+                                  "status",
+                                  "type"
+                                ]
+                              }
+                            },
+                            "attacks": {
+                              "type": "object",
+                              "properties": {
+                                "l3Origin": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "value"
+                                    ]
+                                  }
+                                },
+                                "l3Target": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "value"
+                                    ]
+                                  }
+                                },
+                                "l7Origin": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "value"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "l3Origin",
+                                "l3Target",
+                                "l7Origin"
+                              ]
+                            },
+                            "location": {
+                              "type": "object",
+                              "properties": {
+                                "alpha2": {
+                                  "type": "string"
+                                },
+                                "continent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "region": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "subregion": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "alpha2",
+                                "continent",
+                                "name",
+                                "region",
+                                "subregion"
+                              ]
+                            },
+                            "query": {
+                              "type": "string"
+                            },
+                            "topDomains": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "categories": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "number"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ]
+                                    }
+                                  },
+                                  "domain": {
+                                    "type": "string"
+                                  },
+                                  "rank": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "categories",
+                                  "domain",
+                                  "rank"
+                                ]
+                              }
+                            },
+                            "type": {
+                              "const": "country"
+                            }
+                          },
+                          "required": [
+                            "anomalies",
+                            "attacks",
+                            "location",
+                            "query",
+                            "topDomains",
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "query": {
+                              "type": "string"
+                            },
+                            "ranking": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "bucket": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "categories": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "number"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "name"
+                                        ]
+                                      }
+                                    },
+                                    "rank": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "topLocations": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "code": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          },
+                                          "rank": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "code",
+                                          "name",
+                                          "rank"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "bucket",
+                                    "categories",
+                                    "rank",
+                                    "topLocations"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "type": {
+                              "const": "domain"
+                            }
+                          },
+                          "required": [
+                            "query",
+                            "ranking",
+                            "type"
+                          ]
+                        }
                       ]
                     },
                     "success": {
