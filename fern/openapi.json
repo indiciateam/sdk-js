@@ -529,6 +529,7 @@
                                   "tiktok",
                                   "urlscan",
                                   "username",
+                                  "vinted",
                                   "virustotal.content",
                                   "virustotal.download",
                                   "virustotal.intelligence",
@@ -924,6 +925,7 @@
                               "username",
                               "usernames",
                               "vehicle",
+                              "vinted",
                               "virustotal.content",
                               "virustotal.download",
                               "virustotal.intelligence",
@@ -1175,6 +1177,7 @@
                             "username",
                             "usernames",
                             "vehicle",
+                            "vinted",
                             "virustotal.content",
                             "virustotal.download",
                             "virustotal.intelligence",
@@ -13477,6 +13480,262 @@
         }
       }
     },
+    "/v1/search/socials/vinted": {
+      "post": {
+        "operationId": "searchVinted",
+        "tags": [
+          "socials"
+        ],
+        "summary": "Vinted Search",
+        "description": "Look up a Vinted member profile and its public data.",
+        "responses": {
+          "200": {
+            "description": "Search successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "missingEvidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "observations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "profile": {
+                          "type": "object",
+                          "properties": {
+                            "counts": {
+                              "type": "object",
+                              "properties": {
+                                "followers": {
+                                  "type": "number"
+                                },
+                                "following": {
+                                  "type": "number"
+                                },
+                                "givenItems": {
+                                  "type": "number"
+                                },
+                                "items": {
+                                  "type": "number"
+                                },
+                                "takenItems": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "feedback": {
+                              "type": "object",
+                              "properties": {
+                                "negative": {
+                                  "type": "number"
+                                },
+                                "neutral": {
+                                  "type": "number"
+                                },
+                                "positive": {
+                                  "type": "number"
+                                },
+                                "reputation": {
+                                  "type": "number"
+                                },
+                                "total": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "id": {
+                              "type": "number"
+                            },
+                            "login": {
+                              "type": "string"
+                            },
+                            "restrictions": {
+                              "type": "object",
+                              "properties": {
+                                "actionRestriction": {
+                                  "type": "string"
+                                },
+                                "banDate": {
+                                  "type": "string"
+                                },
+                                "banned": {
+                                  "type": "boolean"
+                                }
+                              }
+                            },
+                            "verification": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "boolean"
+                              }
+                            },
+                            "acceptedPayments": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "enabled": {
+                                    "type": "boolean"
+                                  },
+                                  "id": {
+                                    "type": "number"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "requiresCreditCard": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            },
+                            "business": {
+                              "type": "boolean"
+                            },
+                            "country": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "isoCode": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "isOnline": {
+                              "type": "boolean"
+                            },
+                            "lastActivity": {
+                              "type": "string"
+                            },
+                            "photo": {
+                              "type": "object",
+                              "properties": {
+                                "fullSizeUrl": {
+                                  "type": "string"
+                                },
+                                "isHidden": {
+                                  "type": "boolean"
+                                },
+                                "isSuspicious": {
+                                  "type": "boolean"
+                                },
+                                "url": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "profileUrl": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "counts",
+                            "feedback",
+                            "id",
+                            "login",
+                            "restrictions",
+                            "verification"
+                          ]
+                        },
+                        "provenance": {
+                          "type": "object",
+                          "properties": {
+                            "caveats": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "retrievedAt": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "caveats",
+                            "retrievedAt",
+                            "source"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "missingEvidence",
+                        "observations",
+                        "profile",
+                        "provenance"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "memberId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  },
+                  "region": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "memberId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/search/socials/xbox": {
       "post": {
         "operationId": "searchXbox",
@@ -19590,7 +19849,7 @@
               "text/event-stream": {
                 "schema": {
                   "title": "UsernameSearchEvent",
-                  "description": "A Server-Sent Event. The `event:` field names the type (\"individual\" or \"all\"); errors are delivered as a data-only event.",
+                  "description": "A Server-Sent Event. The `event:` field names the type (\"individual\", \"crosstrace\", or \"all\"); errors are delivered as a data-only event.",
                   "oneOf": [
                     {
                       "type": "object",
@@ -20477,6 +20736,62 @@
                         "event": {
                           "type": "string",
                           "const": "individual"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "title": "CrossTraceEvent",
+                      "description": "CrossTrace mode-1 cross-reference (username searches only), emitted after the per-site sweep and before `all`.",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "title": "CrossTraceResult",
+                          "description": "CrossTrace mode-1 cross-reference: close username/display-name variations of the searched username found on other platforms.",
+                          "required": [
+                            "query",
+                            "exact",
+                            "variants",
+                            "summary"
+                          ],
+                          "properties": {
+                            "query": {
+                              "type": "string"
+                            },
+                            "exact": {
+                              "type": "array",
+                              "description": "Accounts whose username matches the query exactly.",
+                              "items": {
+                                "type": "object"
+                              }
+                            },
+                            "variants": {
+                              "type": "array",
+                              "description": "Close-variation accounts, best first. Each carries score (0-100), tier (auto/high/review/weak), and why (the reasons it matched).",
+                              "items": {
+                                "type": "object"
+                              }
+                            },
+                            "summary": {
+                              "type": "object",
+                              "properties": {
+                                "exactPlatforms": {
+                                  "type": "number"
+                                },
+                                "variantPlatforms": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "crosstrace"
                         }
                       }
                     },
