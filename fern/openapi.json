@@ -9136,7 +9136,7 @@
           "socials"
         ],
         "summary": "Discord Search",
-        "description": "Look up a Discord user's profile and linked accounts. Includes Community Warnings (scam reports) when present; archived proof links in warnings are presigned and expire 7 days after the lookup \u2014 re-run the search for fresh links.",
+        "description": "Look up a Discord user's profile and linked accounts. Includes Community Warnings when present: `reports` are filed against the account, while `mentions` are reports against other accounts that merely name it (context, not accusations); archived proof links in warnings are presigned and expire 7 days after the lookup \u2014 re-run the search for fresh links.",
         "responses": {
           "200": {
             "description": "Search successful",
@@ -10078,7 +10078,7 @@
                                     ]
                                   }
                                 },
-                                "reports": {
+                                "mentions": {
                                   "type": "array",
                                   "items": {
                                     "type": "object",
@@ -10138,6 +10138,24 @@
                                       },
                                       "lastSeenAt": {
                                         "type": "string"
+                                      },
+                                      "mentioned": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "value"
+                                          ]
+                                        }
                                       },
                                       "postedAt": {
                                         "anyOf": [
@@ -10223,6 +10241,181 @@
                                       "identifiers",
                                       "kind",
                                       "lastSeenAt",
+                                      "mentioned",
+                                      "postedAt",
+                                      "proofs",
+                                      "rawText",
+                                      "removedAt",
+                                      "reportedBy",
+                                      "servers",
+                                      "sources"
+                                    ]
+                                  }
+                                },
+                                "reports": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "approvedAt": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "approvedBy": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "contextNotes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "firstSeenAt": {
+                                        "type": "string"
+                                      },
+                                      "id": {
+                                        "type": "number"
+                                      },
+                                      "identifiers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "value"
+                                          ]
+                                        }
+                                      },
+                                      "kind": {
+                                        "type": "string"
+                                      },
+                                      "lastSeenAt": {
+                                        "type": "string"
+                                      },
+                                      "mentioned": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "value"
+                                          ]
+                                        }
+                                      },
+                                      "postedAt": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "proofs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "fetchedAt": {
+                                              "type": "string"
+                                            },
+                                            "sourceUrl": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "fetchedAt",
+                                            "sourceUrl",
+                                            "url"
+                                          ]
+                                        }
+                                      },
+                                      "rawText": {
+                                        "type": "string"
+                                      },
+                                      "removedAt": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "reportedBy": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "servers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "sources": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "approvedAt",
+                                      "approvedBy",
+                                      "contextNotes",
+                                      "firstSeenAt",
+                                      "id",
+                                      "identifiers",
+                                      "kind",
+                                      "lastSeenAt",
+                                      "mentioned",
                                       "postedAt",
                                       "proofs",
                                       "rawText",
@@ -10236,6 +10429,7 @@
                               },
                               "required": [
                                 "dwcdb",
+                                "mentions",
                                 "reports"
                               ]
                             },
@@ -12640,7 +12834,7 @@
           "socials"
         ],
         "summary": "Roblox Search",
-        "description": "Look up a Roblox profile, past usernames, and linked accounts. Includes Community Warnings (scam reports) when present; archived proof links in warnings are presigned and expire 7 days after the lookup \u2014 re-run the search for fresh links.",
+        "description": "Look up a Roblox profile, past usernames, and linked accounts. Includes Community Warnings when present: `reports` are filed against the account, while `mentions` are reports against other accounts that merely name it (context, not accusations); archived proof links in warnings are presigned and expire 7 days after the lookup \u2014 re-run the search for fresh links.",
         "responses": {
           "200": {
             "description": "Search successful",
