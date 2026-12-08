@@ -296,6 +296,25 @@
                             }
                           ]
                         },
+                        "adamConnections": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "adamPrefs": {
                           "anyOf": [
                             {
@@ -654,6 +673,7 @@
                       "required": [
                         "acceptOrgInvites",
                         "acceptedLegalHash",
+                        "adamConnections",
                         "adamPrefs",
                         "announcementsSeenAt",
                         "banExpires",
