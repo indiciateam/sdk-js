@@ -556,7 +556,8 @@
                                   "web-dbs",
                                   "whois",
                                   "wifi-network-map",
-                                  "xbox"
+                                  "xbox",
+                                  "youtube"
                                 ]
                               }
                             },
@@ -953,7 +954,8 @@
                               "web-dbs",
                               "whois",
                               "wifi-network-map",
-                              "xbox"
+                              "xbox",
+                              "youtube"
                             ]
                           },
                           "user": {
@@ -1205,7 +1207,8 @@
                             "web-dbs",
                             "whois",
                             "wifi-network-map",
-                            "xbox"
+                            "xbox",
+                            "youtube"
                           ]
                         },
                         "user": {
@@ -14192,6 +14195,898 @@
                 },
                 "required": [
                   "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/socials/youtube": {
+      "post": {
+        "operationId": "searchYoutube",
+        "tags": [
+          "socials"
+        ],
+        "summary": "YouTube Investigation",
+        "description": "Investigate YouTube: collect and analyze public video comments, search captions and transcripts for phrases, find geo-tagged videos near coordinates, and recover archived metadata of deleted videos. The mode field selects the capability.",
+        "responses": {
+          "200": {
+            "description": "Lookup successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "center": {
+                              "type": "object",
+                              "properties": {
+                                "latitude": {
+                                  "type": "number"
+                                },
+                                "longitude": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "latitude",
+                                "longitude"
+                              ]
+                            },
+                            "count": {
+                              "type": "number"
+                            },
+                            "mode": {
+                              "const": "geosearch"
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "properties": {
+                                "caveats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "caveats",
+                                "retrievedAt",
+                                "source"
+                              ]
+                            },
+                            "query": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "radius": {
+                              "type": "number"
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "channelId": {
+                                    "type": "string"
+                                  },
+                                  "channelTitle": {
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "publishedAt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "channelId",
+                                  "channelTitle",
+                                  "id",
+                                  "publishedAt",
+                                  "title",
+                                  "url"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "center",
+                            "count",
+                            "mode",
+                            "provenance",
+                            "query",
+                            "radius",
+                            "results"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "comments": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "author": {
+                                    "type": "string"
+                                  },
+                                  "authorChannelId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "authorImageUrl": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "likeCount": {
+                                    "type": "number"
+                                  },
+                                  "publishedAt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "replies": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "author": {
+                                          "type": "string"
+                                        },
+                                        "authorChannelId": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "authorImageUrl": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "likeCount": {
+                                          "type": "number"
+                                        },
+                                        "publishedAt": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "text": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "author",
+                                        "authorChannelId",
+                                        "authorImageUrl",
+                                        "id",
+                                        "likeCount",
+                                        "publishedAt",
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "replyCount": {
+                                    "type": "number"
+                                  },
+                                  "text": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "author",
+                                  "authorChannelId",
+                                  "authorImageUrl",
+                                  "id",
+                                  "likeCount",
+                                  "publishedAt",
+                                  "replies",
+                                  "replyCount",
+                                  "text"
+                                ]
+                              }
+                            },
+                            "count": {
+                              "type": "number"
+                            },
+                            "mode": {
+                              "const": "comments"
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "properties": {
+                                "caveats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "caveats",
+                                "retrievedAt",
+                                "source"
+                              ]
+                            },
+                            "query": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "statistics": {
+                              "type": "object",
+                              "properties": {
+                                "earliest": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "fetchedComments": {
+                                  "type": "number"
+                                },
+                                "fetchedReplies": {
+                                  "type": "number"
+                                },
+                                "latest": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "topCommenters": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "author": {
+                                        "type": "string"
+                                      },
+                                      "comments": {
+                                        "type": "number"
+                                      },
+                                      "likes": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "author",
+                                      "comments",
+                                      "likes"
+                                    ]
+                                  }
+                                },
+                                "totalLikes": {
+                                  "type": "number"
+                                },
+                                "uniqueAuthors": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "earliest",
+                                "fetchedComments",
+                                "fetchedReplies",
+                                "latest",
+                                "topCommenters",
+                                "totalLikes",
+                                "uniqueAuthors"
+                              ]
+                            },
+                            "video": {
+                              "type": "object",
+                              "properties": {
+                                "channelId": {
+                                  "type": "string"
+                                },
+                                "channelTitle": {
+                                  "type": "string"
+                                },
+                                "commentCount": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "likeCount": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "publishedAt": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "viewCount": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "channelId",
+                                "channelTitle",
+                                "commentCount",
+                                "id",
+                                "likeCount",
+                                "publishedAt",
+                                "title",
+                                "url",
+                                "viewCount"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "comments",
+                            "count",
+                            "mode",
+                            "provenance",
+                            "query",
+                            "statistics",
+                            "video"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "number"
+                            },
+                            "mode": {
+                              "const": "transcript"
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "properties": {
+                                "caveats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "caveats",
+                                "retrievedAt",
+                                "source"
+                              ]
+                            },
+                            "query": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "fullTranscript": {
+                                    "type": "boolean"
+                                  },
+                                  "segments": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "duration": {
+                                          "type": "number"
+                                        },
+                                        "span": {
+                                          "type": "number"
+                                        },
+                                        "start": {
+                                          "type": "number"
+                                        },
+                                        "text": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "duration",
+                                        "span",
+                                        "start",
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "tracks": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "enum": [
+                                            "asr",
+                                            "manual"
+                                          ]
+                                        },
+                                        "lang": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "kind",
+                                        "lang",
+                                        "name"
+                                      ]
+                                    }
+                                  },
+                                  "video": {
+                                    "type": "object",
+                                    "properties": {
+                                      "channelId": {
+                                        "type": "string"
+                                      },
+                                      "channelTitle": {
+                                        "type": "string"
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "publishedAt": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "url": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "channelId",
+                                      "channelTitle",
+                                      "id",
+                                      "publishedAt",
+                                      "title",
+                                      "url"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "fullTranscript",
+                                  "segments",
+                                  "tracks",
+                                  "video"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "count",
+                            "mode",
+                            "provenance",
+                            "query",
+                            "results"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "found": {
+                              "type": "boolean"
+                            },
+                            "mode": {
+                              "const": "deleted"
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "properties": {
+                                "caveats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "caveats",
+                                "retrievedAt",
+                                "source"
+                              ]
+                            },
+                            "snapshots": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "replayUrl": {
+                                    "type": "string"
+                                  },
+                                  "timestamp": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "replayUrl",
+                                  "timestamp",
+                                  "url"
+                                ]
+                              }
+                            },
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "enum": [
+                                      "found",
+                                      "not_found",
+                                      "unavailable"
+                                    ]
+                                  },
+                                  "latestCapture": {
+                                    "type": "string"
+                                  },
+                                  "note": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "status"
+                                ]
+                              }
+                            },
+                            "url": {
+                              "type": "string"
+                            },
+                            "videoId": {
+                              "type": "string"
+                            },
+                            "metadata": {
+                              "type": "object",
+                              "properties": {
+                                "archivedAt": {
+                                  "type": "string"
+                                },
+                                "captionTracks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "enum": [
+                                          "asr",
+                                          "manual"
+                                        ]
+                                      },
+                                      "lang": {
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "lang",
+                                      "name"
+                                    ]
+                                  }
+                                },
+                                "channelId": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "channelTitle": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "description": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "lengthSeconds": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "title": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "uploadDate": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "archivedAt",
+                                "captionTracks",
+                                "channelId",
+                                "channelTitle",
+                                "description",
+                                "lengthSeconds",
+                                "title",
+                                "uploadDate"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "found",
+                            "mode",
+                            "provenance",
+                            "snapshots",
+                            "sources",
+                            "url",
+                            "videoId"
+                          ]
+                        }
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "comments",
+                      "deleted",
+                      "geosearch",
+                      "transcript"
+                    ]
+                  },
+                  "channelId": {
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "limit": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  },
+                  "minLikes": {
+                    "type": "number"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "radius": {
+                    "type": "number"
+                  },
+                  "since": {
+                    "type": "string"
+                  },
+                  "sort": {
+                    "enum": [
+                      "new",
+                      "top"
+                    ]
+                  },
+                  "until": {
+                    "type": "string"
+                  },
+                  "video": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "mode"
                 ]
               }
             }
