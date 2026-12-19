@@ -547,6 +547,7 @@
                                   "steam",
                                   "telegram.channel",
                                   "tiktok",
+                                  "twitter",
                                   "urlscan",
                                   "username",
                                   "vinted",
@@ -942,6 +943,7 @@
                               "steam",
                               "telegram.channel",
                               "tiktok",
+                              "twitter",
                               "uk",
                               "unified",
                               "urlscan",
@@ -1196,6 +1198,7 @@
                             "steam",
                             "telegram.channel",
                             "tiktok",
+                            "twitter",
                             "uk",
                             "unified",
                             "urlscan",
@@ -14719,6 +14722,1207 @@
                   },
                   "type": {
                     "const": "username"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/socials/twitter": {
+      "post": {
+        "operationId": "searchTwitter",
+        "tags": [
+          "socials"
+        ],
+        "summary": "Twitter/X Lookup",
+        "description": "Look up a Twitter/X handle, email, or phone against a self-hosted historical dataset: profile, linked emails/phones, breach credentials (unmasked), web3, professional info, and best-effort live enrichment. Streams progress: the dataset answer arrives as `result`, live enrichment follows, and `complete` carries the merged result.",
+        "responses": {
+          "200": {
+            "description": "Streaming response with progress updates. Each SSE message contains a JSON object.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "title": "TwitterLookupEvent",
+                  "description": "A Server-Sent Event. The `event:` field names the type (\"status\", \"heartbeat\", \"result\", \"enrichment\", \"complete\", or \"error\").",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "title": "StatusEvent",
+                      "description": "Progress update emitted as the `status` event.",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "string",
+                          "description": "Human-readable progress message."
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "status"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "title": "HeartbeatEvent",
+                      "description": "Keep-alive emitted every 5s as the `heartbeat` event.",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "number",
+                          "description": "Keep-alive heartbeat timestamp (ms since epoch)."
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "heartbeat"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "title": "ResultEvent",
+                      "description": "Early `result` event with the historical dataset answer; live enrichment follows.",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "credentials": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "email": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "password": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "source"
+                                ]
+                              }
+                            },
+                            "emails": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "email": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "source"
+                                ]
+                              }
+                            },
+                            "phones": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "phone": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "carrier": {
+                                    "type": "string"
+                                  },
+                                  "gender": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "phone",
+                                  "source"
+                                ]
+                              }
+                            },
+                            "professional": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "company": {
+                                    "type": "string"
+                                  },
+                                  "fullName": {
+                                    "type": "string"
+                                  },
+                                  "jobTitle": {
+                                    "type": "string"
+                                  },
+                                  "linkedinUrl": {
+                                    "type": "string"
+                                  },
+                                  "location": {
+                                    "type": "string"
+                                  },
+                                  "phone": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "source"
+                                ]
+                              }
+                            },
+                            "queryType": {
+                              "enum": [
+                                "email",
+                                "phone",
+                                "username"
+                              ]
+                            },
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "live": {
+                              "type": "object",
+                              "properties": {
+                                "communities": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "following": {
+                                  "type": "object",
+                                  "properties": {
+                                    "accounts": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "number"
+                                          },
+                                          "firstSeen": {
+                                            "type": "string"
+                                          },
+                                          "username": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ]
+                                      }
+                                    },
+                                    "total": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "accounts"
+                                  ]
+                                },
+                                "history": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bios": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "followerCounts": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "count": {
+                                            "type": "number"
+                                          },
+                                          "date": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "count"
+                                        ]
+                                      }
+                                    },
+                                    "names": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "snapshots": {
+                                      "type": "number"
+                                    },
+                                    "usernames": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "firstSeen": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "bios",
+                                    "followerCounts",
+                                    "names",
+                                    "snapshots",
+                                    "usernames"
+                                  ]
+                                },
+                                "recentTweets": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "created": {
+                                        "type": "string"
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "media": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "type": "string"
+                                            },
+                                            "video": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "text": {
+                                        "type": "string"
+                                      },
+                                      "url": {
+                                        "type": "string"
+                                      },
+                                      "likes": {
+                                        "type": "number"
+                                      },
+                                      "replies": {
+                                        "type": "number"
+                                      },
+                                      "retweets": {
+                                        "type": "number"
+                                      },
+                                      "views": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "created",
+                                      "id",
+                                      "media",
+                                      "text",
+                                      "url"
+                                    ]
+                                  }
+                                },
+                                "topics": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "accountStatus": {
+                                  "type": "string"
+                                },
+                                "classification": {
+                                  "type": "object",
+                                  "properties": {
+                                    "accountType": {
+                                      "type": "string"
+                                    },
+                                    "botScore": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "communities",
+                                "following",
+                                "history",
+                                "recentTweets",
+                                "topics"
+                              ]
+                            },
+                            "passwordReset": {
+                              "type": "object",
+                              "properties": {
+                                "emails": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "hiddenCount": {
+                                        "type": "number"
+                                      },
+                                      "raw": {
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "enum": [
+                                          "email",
+                                          "phone"
+                                        ]
+                                      },
+                                      "prefix": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "hiddenCount",
+                                      "raw",
+                                      "type"
+                                    ]
+                                  }
+                                },
+                                "phones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "hiddenCount": {
+                                        "type": "number"
+                                      },
+                                      "raw": {
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "enum": [
+                                          "email",
+                                          "phone"
+                                        ]
+                                      },
+                                      "prefix": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "hiddenCount",
+                                      "raw",
+                                      "type"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "emails",
+                                "phones"
+                              ]
+                            },
+                            "profile": {
+                              "type": "object",
+                              "properties": {
+                                "screenName": {
+                                  "type": "string"
+                                },
+                                "verified": {
+                                  "type": "boolean"
+                                },
+                                "bannerUrl": {
+                                  "type": "string"
+                                },
+                                "createdAt": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "followers": {
+                                  "type": "number"
+                                },
+                                "friends": {
+                                  "type": "number"
+                                },
+                                "lang": {
+                                  "type": "string"
+                                },
+                                "location": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "pfpUrl": {
+                                  "type": "string"
+                                },
+                                "statuses": {
+                                  "type": "number"
+                                },
+                                "twitterId": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "screenName",
+                                "verified"
+                              ]
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "properties": {
+                                "caveats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "caveats",
+                                "retrievedAt",
+                                "source"
+                              ]
+                            },
+                            "web3": {
+                              "type": "object",
+                              "properties": {
+                                "ensDomain": {
+                                  "type": "string"
+                                },
+                                "ethAddress": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "activityId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Activity log id for this search, or null."
+                            },
+                            "pendingEnrichment": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Live enrichment sources still in flight; only present on the early `result` event."
+                            }
+                          },
+                          "required": [
+                            "credentials",
+                            "emails",
+                            "phones",
+                            "professional",
+                            "queryType",
+                            "sources"
+                          ],
+                          "title": "TwitterLookupResult",
+                          "description": "Twitter/X lookup result: dataset profile, linked identifiers, credentials, and live enrichment."
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "result"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "title": "EnrichmentEvent",
+                      "description": "A live enrichment patch (profile snapshot or password-reset hints).",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "title": "TwitterEnrichment",
+                          "description": "A live enrichment patch: either a live profile snapshot or password-reset masked hints.",
+                          "required": [
+                            "source"
+                          ],
+                          "properties": {
+                            "source": {
+                              "type": "string",
+                              "enum": [
+                                "profile",
+                                "passwordReset"
+                              ]
+                            }
+                          }
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "enrichment"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "title": "CompleteEvent",
+                      "description": "Terminal `complete` event with the merged lookup result.",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "credentials": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "email": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "password": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "source"
+                                ]
+                              }
+                            },
+                            "emails": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "email": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "email",
+                                  "source"
+                                ]
+                              }
+                            },
+                            "phones": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "phone": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "carrier": {
+                                    "type": "string"
+                                  },
+                                  "gender": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "phone",
+                                  "source"
+                                ]
+                              }
+                            },
+                            "professional": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "company": {
+                                    "type": "string"
+                                  },
+                                  "fullName": {
+                                    "type": "string"
+                                  },
+                                  "jobTitle": {
+                                    "type": "string"
+                                  },
+                                  "linkedinUrl": {
+                                    "type": "string"
+                                  },
+                                  "location": {
+                                    "type": "string"
+                                  },
+                                  "phone": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "source"
+                                ]
+                              }
+                            },
+                            "queryType": {
+                              "enum": [
+                                "email",
+                                "phone",
+                                "username"
+                              ]
+                            },
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "live": {
+                              "type": "object",
+                              "properties": {
+                                "communities": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "following": {
+                                  "type": "object",
+                                  "properties": {
+                                    "accounts": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "number"
+                                          },
+                                          "firstSeen": {
+                                            "type": "string"
+                                          },
+                                          "username": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ]
+                                      }
+                                    },
+                                    "total": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "accounts"
+                                  ]
+                                },
+                                "history": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bios": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "followerCounts": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "count": {
+                                            "type": "number"
+                                          },
+                                          "date": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "count"
+                                        ]
+                                      }
+                                    },
+                                    "names": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "snapshots": {
+                                      "type": "number"
+                                    },
+                                    "usernames": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "firstSeen": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "bios",
+                                    "followerCounts",
+                                    "names",
+                                    "snapshots",
+                                    "usernames"
+                                  ]
+                                },
+                                "recentTweets": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "created": {
+                                        "type": "string"
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "media": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "type": "string"
+                                            },
+                                            "video": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "text": {
+                                        "type": "string"
+                                      },
+                                      "url": {
+                                        "type": "string"
+                                      },
+                                      "likes": {
+                                        "type": "number"
+                                      },
+                                      "replies": {
+                                        "type": "number"
+                                      },
+                                      "retweets": {
+                                        "type": "number"
+                                      },
+                                      "views": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "created",
+                                      "id",
+                                      "media",
+                                      "text",
+                                      "url"
+                                    ]
+                                  }
+                                },
+                                "topics": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "accountStatus": {
+                                  "type": "string"
+                                },
+                                "classification": {
+                                  "type": "object",
+                                  "properties": {
+                                    "accountType": {
+                                      "type": "string"
+                                    },
+                                    "botScore": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "communities",
+                                "following",
+                                "history",
+                                "recentTweets",
+                                "topics"
+                              ]
+                            },
+                            "passwordReset": {
+                              "type": "object",
+                              "properties": {
+                                "emails": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "hiddenCount": {
+                                        "type": "number"
+                                      },
+                                      "raw": {
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "enum": [
+                                          "email",
+                                          "phone"
+                                        ]
+                                      },
+                                      "prefix": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "hiddenCount",
+                                      "raw",
+                                      "type"
+                                    ]
+                                  }
+                                },
+                                "phones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "hiddenCount": {
+                                        "type": "number"
+                                      },
+                                      "raw": {
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "enum": [
+                                          "email",
+                                          "phone"
+                                        ]
+                                      },
+                                      "prefix": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "hiddenCount",
+                                      "raw",
+                                      "type"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "emails",
+                                "phones"
+                              ]
+                            },
+                            "profile": {
+                              "type": "object",
+                              "properties": {
+                                "screenName": {
+                                  "type": "string"
+                                },
+                                "verified": {
+                                  "type": "boolean"
+                                },
+                                "bannerUrl": {
+                                  "type": "string"
+                                },
+                                "createdAt": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "followers": {
+                                  "type": "number"
+                                },
+                                "friends": {
+                                  "type": "number"
+                                },
+                                "lang": {
+                                  "type": "string"
+                                },
+                                "location": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "pfpUrl": {
+                                  "type": "string"
+                                },
+                                "statuses": {
+                                  "type": "number"
+                                },
+                                "twitterId": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "screenName",
+                                "verified"
+                              ]
+                            },
+                            "provenance": {
+                              "type": "object",
+                              "properties": {
+                                "caveats": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "caveats",
+                                "retrievedAt",
+                                "source"
+                              ]
+                            },
+                            "web3": {
+                              "type": "object",
+                              "properties": {
+                                "ensDomain": {
+                                  "type": "string"
+                                },
+                                "ethAddress": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "activityId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Activity log id for this search, or null."
+                            },
+                            "pendingEnrichment": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Live enrichment sources still in flight; only present on the early `result` event."
+                            }
+                          },
+                          "required": [
+                            "credentials",
+                            "emails",
+                            "phones",
+                            "professional",
+                            "queryType",
+                            "sources"
+                          ],
+                          "title": "TwitterLookupResult",
+                          "description": "Twitter/X lookup result: dataset profile, linked identifiers, credentials, and live enrichment."
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "complete"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "title": "ErrorEvent",
+                      "description": "Terminal `error` event; the lookup found nothing or failed.",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "string",
+                          "description": "Human-readable error message. Terminal: the stream ends here."
+                        },
+                        "event": {
+                          "type": "string",
+                          "const": "error"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "examples": {
+                  "status": {
+                    "summary": "Progress update (event: status)",
+                    "value": {
+                      "event": "status",
+                      "data": "Searching historical dataset"
+                    }
+                  },
+                  "result": {
+                    "summary": "Dataset answer (event: result)",
+                    "value": {
+                      "event": "result",
+                      "data": {
+                        "queryType": "username",
+                        "profile": {
+                          "screenName": "jack",
+                          "verified": true
+                        },
+                        "emails": [],
+                        "phones": [],
+                        "professional": [],
+                        "credentials": [],
+                        "sources": [
+                          "breach"
+                        ],
+                        "pendingEnrichment": [
+                          "profile",
+                          "passwordReset"
+                        ],
+                        "activityId": "act_abc123"
+                      }
+                    }
+                  },
+                  "complete": {
+                    "summary": "Merged result (event: complete)",
+                    "value": {
+                      "event": "complete",
+                      "data": {
+                        "queryType": "username",
+                        "profile": {
+                          "screenName": "jack",
+                          "verified": true
+                        },
+                        "emails": [],
+                        "phones": [],
+                        "professional": [],
+                        "credentials": [],
+                        "sources": [
+                          "breach"
+                        ],
+                        "activityId": "act_abc123"
+                      }
+                    }
+                  },
+                  "error": {
+                    "summary": "Terminal error (event: error)",
+                    "value": {
+                      "event": "error",
+                      "data": "No Twitter/X account found for \"nobody\""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient Credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "email",
+                      "phone",
+                      "username"
+                    ]
                   }
                 },
                 "required": [
