@@ -7652,7 +7652,7 @@
           "intelligence"
         ],
         "summary": "Company Search",
-        "description": "Search company registries worldwide by name, registry number, LEI/VAT/tax identifier, or registered address, with jurisdiction, geography, status, and incorporation-date filters.",
+        "description": "Search company registries worldwide by name, registry number, LEI/VAT/tax identifier, or registered address, with jurisdiction, geography, status, and incorporation-date filters. When the registry fails or finds nothing, the search falls back to free OpenCheck (GLEIF LEI) records; set source to opencheck, or use the legalForm, category, or leiStatus filters, to search OpenCheck only.",
         "responses": {
           "200": {
             "description": "Search successful",
@@ -7810,6 +7810,22 @@
                               },
                               "status": {
                                 "type": "string"
+                              },
+                              "lei": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "source": {
+                                "enum": [
+                                  "opencheck",
+                                  "registry-lookup"
+                                ]
                               }
                             },
                             "required": [
@@ -7831,6 +7847,12 @@
                         },
                         "totalPages": {
                           "type": "number"
+                        },
+                        "source": {
+                          "enum": [
+                            "opencheck",
+                            "registry-lookup"
+                          ]
                         }
                       },
                       "required": [
@@ -7878,6 +7900,16 @@
                   "address": {
                     "type": "string"
                   },
+                  "category": {
+                    "enum": [
+                      "BRANCH",
+                      "FUND",
+                      "GENERAL",
+                      "INTERNATIONAL_ORGANIZATION",
+                      "RESIDENT_GOVERNMENT_ENTITY",
+                      "SOLE_PROPRIETOR"
+                    ]
+                  },
                   "city": {
                     "type": "string"
                   },
@@ -7895,6 +7927,22 @@
                   },
                   "jurisdiction": {
                     "type": "string"
+                  },
+                  "legalForm": {
+                    "type": "string"
+                  },
+                  "leiStatus": {
+                    "enum": [
+                      "ANNULLED",
+                      "DUPLICATE",
+                      "ISSUED",
+                      "LAPSED",
+                      "MERGED",
+                      "PENDING_ARCHIVAL",
+                      "PENDING_TRANSFER",
+                      "RETIRED",
+                      "TRANSFERRED"
+                    ]
                   },
                   "page": {
                     "type": "number"
@@ -7919,6 +7967,12 @@
                       "name_desc",
                       "relevance",
                       "updated_desc"
+                    ]
+                  },
+                  "source": {
+                    "enum": [
+                      "auto",
+                      "opencheck"
                     ]
                   },
                   "status": {
@@ -8698,6 +8752,12 @@
                                 {
                                   "type": "null"
                                 }
+                              ]
+                            },
+                            "source": {
+                              "enum": [
+                                "opencheck",
+                                "registry-lookup"
                               ]
                             }
                           },
