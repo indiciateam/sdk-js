@@ -541,12 +541,15 @@
                                   "roblox",
                                   "scraper",
                                   "shared-ids",
+                                  "ship-detentions",
                                   "shodan",
                                   "snusbase",
                                   "steam",
                                   "telegram.channel",
                                   "tiktok",
+                                  "trademark-assignments",
                                   "twitter",
+                                  "ucc-liens",
                                   "urlscan",
                                   "username",
                                   "vinted",
@@ -937,12 +940,15 @@
                               "scraper",
                               "seon",
                               "shared-ids",
+                              "ship-detentions",
                               "shodan",
                               "snusbase",
                               "steam",
                               "telegram.channel",
                               "tiktok",
+                              "trademark-assignments",
                               "twitter",
+                              "ucc-liens",
                               "uk",
                               "unified",
                               "urlscan",
@@ -1192,12 +1198,15 @@
                             "scraper",
                             "seon",
                             "shared-ids",
+                            "ship-detentions",
                             "shodan",
                             "snusbase",
                             "steam",
                             "telegram.channel",
                             "tiktok",
+                            "trademark-assignments",
                             "twitter",
+                            "ucc-liens",
                             "uk",
                             "unified",
                             "urlscan",
@@ -2104,6 +2113,26 @@
                     "data",
                     "success"
                   ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid email address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient Credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
                 }
               }
             }
@@ -7454,6 +7483,598 @@
                 "properties": {
                   "query": {
                     "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/intelligence/ucc-liens": {
+      "post": {
+        "operationId": "searchUccLiens",
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "UCC Lien Search",
+        "description": "Search UCC filings: which lenders hold a security interest in a company or person, on what, and whether it is still active. Covers Colorado, Connecticut and Florida. Free.",
+        "responses": {
+          "200": {
+            "description": "Search successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "filings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "debtors": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                }
+                              },
+                              "number": {
+                                "type": "string"
+                              },
+                              "securedParties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                }
+                              },
+                              "state": {
+                                "enum": [
+                                  "CO",
+                                  "CT",
+                                  "FL"
+                                ]
+                              },
+                              "collateral": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "events": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string"
+                                    },
+                                    "date": {
+                                      "type": "string"
+                                    },
+                                    "number": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ]
+                                }
+                              },
+                              "filed": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {}
+                                ]
+                              },
+                              "lapses": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {}
+                                ]
+                              },
+                              "status": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {}
+                                ]
+                              },
+                              "type": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {}
+                                ]
+                              }
+                            },
+                            "required": [
+                              "debtors",
+                              "number",
+                              "securedParties",
+                              "state"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "states": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "count": {
+                                "type": "number"
+                              },
+                              "state": {
+                                "enum": [
+                                  "CO",
+                                  "CT",
+                                  "FL"
+                                ]
+                              },
+                              "error": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "count",
+                              "state"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "filings",
+                        "query",
+                        "states"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient Credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "by": {
+                    "enum": [
+                      "debtor",
+                      "secured-party"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      "individual",
+                      "organization"
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "CO",
+                      "CT",
+                      "FL"
+                    ]
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/intelligence/trademark-assignments": {
+      "post": {
+        "operationId": "searchTrademarkAssignments",
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Trademark Assignment Search",
+        "description": "Search recorded US trademark ownership transfers and security interests since 1955, by party name, serial number, registration number or reel/frame. Free.",
+        "responses": {
+          "200": {
+            "description": "Search successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "assignments": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "assignees": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                }
+                              },
+                              "assignors": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "markCount": {
+                                "type": "number"
+                              },
+                              "marks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "currentOwner": {
+                                      "type": "string"
+                                    },
+                                    "filed": {
+                                      "type": "string"
+                                    },
+                                    "mark": {
+                                      "type": "string"
+                                    },
+                                    "registered": {
+                                      "type": "string"
+                                    },
+                                    "registrationNumber": {
+                                      "type": "string"
+                                    },
+                                    "serialNumber": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "reelFrame": {
+                                "type": "string"
+                              },
+                              "conveyance": {
+                                "type": "string"
+                              },
+                              "documentUrl": {
+                                "type": "string"
+                              },
+                              "executed": {
+                                "type": "string"
+                              },
+                              "recorded": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "assignees",
+                              "assignors",
+                              "markCount",
+                              "marks",
+                              "reelFrame"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "number"
+                        },
+                        "otherNames": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "assignments",
+                        "query",
+                        "total"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient Credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/intelligence/ship-detentions": {
+      "post": {
+        "operationId": "searchShipDetentions",
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Ship Detention Search",
+        "description": "Search ships detained by port state control in Asia-Pacific ports since 2000, by ship name, IMO number, managing company, flag, port or defect. Free.",
+        "responses": {
+          "200": {
+            "description": "Search successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "detentions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "deficiencies": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "imo": {
+                                "type": "string"
+                              },
+                              "ship": {
+                                "type": "string"
+                              },
+                              "built": {
+                                "type": "string"
+                              },
+                              "classSociety": {
+                                "type": "string"
+                              },
+                              "company": {
+                                "type": "string"
+                              },
+                              "detained": {
+                                "type": "string"
+                              },
+                              "flag": {
+                                "type": "string"
+                              },
+                              "grossTonnage": {
+                                "type": "number"
+                              },
+                              "place": {
+                                "type": "string"
+                              },
+                              "released": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "deficiencies",
+                              "imo",
+                              "ship"
+                            ]
+                          }
+                        },
+                        "from": {
+                          "type": "string"
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "number"
+                        },
+                        "capped": {
+                          "type": "boolean"
+                        },
+                        "unread": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "detentions",
+                        "from",
+                        "query",
+                        "to",
+                        "total"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient Credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
                   }
                 },
                 "required": [
@@ -19961,6 +20582,16 @@
                     "data",
                     "success"
                   ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
                 }
               }
             }
