@@ -540,6 +540,7 @@
                                   "reverse-ip",
                                   "roblox",
                                   "scraper",
+                                  "sec-edgar",
                                   "shared-ids",
                                   "ship-detentions",
                                   "shodan",
@@ -938,6 +939,7 @@
                               "reverse-ip",
                               "roblox",
                               "scraper",
+                              "sec-edgar",
                               "seon",
                               "shared-ids",
                               "ship-detentions",
@@ -1196,6 +1198,7 @@
                             "reverse-ip",
                             "roblox",
                             "scraper",
+                            "sec-edgar",
                             "seon",
                             "shared-ids",
                             "ship-detentions",
@@ -7732,6 +7735,446 @@
                       "CT",
                       "FL"
                     ]
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/intelligence/sec-edgar": {
+      "post": {
+        "operationId": "searchSecEdgar",
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "SEC EDGAR Search",
+        "description": "Search US SEC filings (EDGAR) for a company, person, ticker or CIK. Returns the best-matching filer with its addresses, former names, tickers and recent filings; the insiders of a company, or the companies a person is an insider at; other filers of a similar name; and filings since 2001 whose text holds the query. A query of digits only opens that CIK. Free.",
+        "responses": {
+          "200": {
+            "description": "Search successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "documents": {
+                          "type": "object",
+                          "properties": {
+                            "exact": {
+                              "type": "boolean"
+                            },
+                            "filings": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "accession": {
+                                    "type": "string"
+                                  },
+                                  "filed": {
+                                    "type": "string"
+                                  },
+                                  "form": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {}
+                                    ]
+                                  },
+                                  "parties": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "cik": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "cik",
+                                        "name"
+                                      ]
+                                    }
+                                  },
+                                  "reported": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {}
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "accession",
+                                  "filed",
+                                  "form",
+                                  "url"
+                                ]
+                              }
+                            },
+                            "total": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "exact",
+                            "filings",
+                            "total"
+                          ]
+                        },
+                        "matches": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "cik": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "tickers": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "cik",
+                              "name"
+                            ]
+                          }
+                        },
+                        "notes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "filer": {
+                          "type": "object",
+                          "properties": {
+                            "cik": {
+                              "type": "string"
+                            },
+                            "connected": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "cik": {
+                                    "type": "string"
+                                  },
+                                  "filings": {
+                                    "type": "number"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "cik",
+                                  "filings",
+                                  "name"
+                                ]
+                              }
+                            },
+                            "exchanges": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "filingCount": {
+                              "type": "number"
+                            },
+                            "filings": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "accession": {
+                                    "type": "string"
+                                  },
+                                  "filed": {
+                                    "type": "string"
+                                  },
+                                  "form": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {}
+                                    ]
+                                  },
+                                  "parties": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "cik": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "cik",
+                                        "name"
+                                      ]
+                                    }
+                                  },
+                                  "reported": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {}
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "accession",
+                                  "filed",
+                                  "form",
+                                  "url"
+                                ]
+                              }
+                            },
+                            "formerNames": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "from": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {}
+                                    ]
+                                  },
+                                  "to": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {}
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "insider": {
+                              "type": "boolean"
+                            },
+                            "issuer": {
+                              "type": "boolean"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "tickers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "url": {
+                              "type": "string"
+                            },
+                            "businessAddress": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "category": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "connectedSince": {
+                              "type": "string"
+                            },
+                            "ein": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "fiscalYearEnd": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "incorporatedIn": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "industry": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "mailingAddress": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "phone": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            },
+                            "website": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {}
+                              ]
+                            }
+                          },
+                          "required": [
+                            "cik",
+                            "connected",
+                            "exchanges",
+                            "filingCount",
+                            "filings",
+                            "formerNames",
+                            "insider",
+                            "issuer",
+                            "name",
+                            "tickers",
+                            "url"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "documents",
+                        "matches",
+                        "notes",
+                        "query"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required - Insufficient Credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "form": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                   }
                 },
                 "required": [
@@ -22461,6 +22904,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "No source is available for this search",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -23342,7 +23795,7 @@
           "tools"
         ],
         "summary": "Resolve Share Link",
-        "description": "Find who shared a link, or decode the identifiers it exposes. Supports TikTok /t/ share links, Discord invite and channel links, and Microsoft SharePoint share links.",
+        "description": "Find who shared a link, or decode the identifiers it exposes. Supports TikTok /t/ share links, Instagram post and reel links copied from the share menu, Discord invite and channel links, and Microsoft SharePoint share links. Instagram shows the sharer only some of the time; when it withholds it, the request fails with that message.",
         "responses": {
           "200": {
             "description": "Link resolved",
