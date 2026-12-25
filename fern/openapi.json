@@ -544,7 +544,6 @@
                                   "shared-ids",
                                   "ship-detentions",
                                   "shodan",
-                                  "snusbase",
                                   "steam",
                                   "telegram.channel",
                                   "tiktok",
@@ -3697,7 +3696,7 @@
           "intelligence"
         ],
         "summary": "Web Databases",
-        "description": "Search breach databases for an email, username, IP, or password.",
+        "description": "Search breach databases for an email, username, domain, or password.",
         "responses": {
           "200": {
             "description": "Search successful",
@@ -4498,9 +4497,6 @@
                               }
                             }
                           }
-                        },
-                        "snusbaseRateLimited": {
-                          "type": "boolean"
                         }
                       }
                     },
@@ -4555,8 +4551,7 @@
                     "items": {
                       "enum": [
                         "horus.ulp",
-                        "leakcheck",
-                        "snusbase"
+                        "leakcheck"
                       ]
                     }
                   },
@@ -4580,18 +4575,6 @@
                       "phash",
                       "phone",
                       "username"
-                    ]
-                  },
-                  "snusbaseType": {
-                    "enum": [
-                      "_domain",
-                      "email",
-                      "hash",
-                      "lastip",
-                      "name",
-                      "password",
-                      "username",
-                      "wildcard"
                     ]
                   }
                 },
