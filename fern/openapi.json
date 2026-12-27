@@ -518,6 +518,7 @@
                                   "horus.telegram",
                                   "horus.ulp",
                                   "hudsonrock",
+                                  "image-details",
                                   "instagram",
                                   "intelligencex.identityportal",
                                   "intelx",
@@ -908,6 +909,7 @@
                               "horus.telegram",
                               "horus.ulp",
                               "hudsonrock",
+                              "image-details",
                               "instagram",
                               "intelligencex.identityportal",
                               "intelx",
@@ -1167,6 +1169,7 @@
                             "horus.telegram",
                             "horus.ulp",
                             "hudsonrock",
+                            "image-details",
                             "instagram",
                             "intelligencex.identityportal",
                             "intelx",
@@ -6589,6 +6592,618 @@
                     "type": "string"
                   }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search/intelligence/image-details": {
+      "post": {
+        "operationId": "readImageDetails",
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Image File Details",
+        "description": "Read what an image file says about itself: camera, software, dates and GPS (EXIF and XMP), colour profile, Content Credentials (who signed it and whether it says AI was used), size and hashes. Send the original file, because resizing or converting removes most of this. Those details are claims made by the file, and anyone can edit them. Most social networks strip them, so missing data proves nothing. The image is also sent to OpenAI, which looks for its own SynthID watermark and Content Credentials (aiChecks). A found mark means an OpenAI tool made or edited the image; not_found does not mean the image is real, because other AI and removed marks are not detected. Free.",
+        "responses": {
+          "200": {
+            "description": "Details read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "aiChecks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "checker": {
+                                "type": "string"
+                              },
+                              "madeAt": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "method": {
+                                "type": "string"
+                              },
+                              "model": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "result": {
+                                "enum": [
+                                  "found",
+                                  "not_checked",
+                                  "not_found"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "checker",
+                              "madeAt",
+                              "method",
+                              "model",
+                              "note",
+                              "result"
+                            ]
+                          }
+                        },
+                        "aiStatements": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "string"
+                              },
+                              "statement": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "statement"
+                            ]
+                          }
+                        },
+                        "claims": {
+                          "type": "object",
+                          "properties": {
+                            "author": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "camera": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "lens": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "make": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "model": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "serial": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "lens",
+                                    "make",
+                                    "model",
+                                    "serial"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "copyright": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "dates": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "timeZone": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "label",
+                                  "timeZone",
+                                  "value"
+                                ]
+                              }
+                            },
+                            "description": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "location": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "altitudeMeters": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "latitude": {
+                                      "type": "number"
+                                    },
+                                    "longitude": {
+                                      "type": "number"
+                                    },
+                                    "mapsUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "altitudeMeters",
+                                    "latitude",
+                                    "longitude",
+                                    "mapsUrl"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "software": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "author",
+                            "camera",
+                            "copyright",
+                            "dates",
+                            "description",
+                            "location",
+                            "software"
+                          ]
+                        },
+                        "colorProfile": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hint": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "maker": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hint",
+                                "maker",
+                                "name"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "contentCredentials": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "actions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "action": {
+                                        "type": "string"
+                                      },
+                                      "software": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "source": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "action",
+                                      "software",
+                                      "source"
+                                    ]
+                                  }
+                                },
+                                "certificateExpired": {
+                                  "type": "boolean"
+                                },
+                                "content": {
+                                  "enum": [
+                                    "changed",
+                                    "partial",
+                                    "unchanged",
+                                    "unchecked"
+                                  ]
+                                },
+                                "generator": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "issuer": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "note": {
+                                  "type": "string"
+                                },
+                                "remoteUrl": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "signature": {
+                                  "enum": [
+                                    "invalid",
+                                    "unchecked",
+                                    "valid"
+                                  ]
+                                },
+                                "signedAt": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "signer": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "actions",
+                                "certificateExpired",
+                                "content",
+                                "generator",
+                                "issuer",
+                                "note",
+                                "remoteUrl",
+                                "signature",
+                                "signedAt",
+                                "signer"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "file": {
+                          "type": "object",
+                          "properties": {
+                            "bytes": {
+                              "type": "number"
+                            },
+                            "format": {
+                              "type": "string"
+                            },
+                            "height": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "md5": {
+                              "type": "string"
+                            },
+                            "mimeType": {
+                              "type": "string"
+                            },
+                            "sha1": {
+                              "type": "string"
+                            },
+                            "sha256": {
+                              "type": "string"
+                            },
+                            "width": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "bytes",
+                            "format",
+                            "height",
+                            "md5",
+                            "mimeType",
+                            "sha1",
+                            "sha256",
+                            "width"
+                          ]
+                        },
+                        "notes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "group": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "group",
+                              "name",
+                              "value"
+                            ]
+                          }
+                        },
+                        "tagsOmitted": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "aiChecks",
+                        "aiStatements",
+                        "claims",
+                        "colorProfile",
+                        "contentCredentials",
+                        "file",
+                        "notes",
+                        "tags",
+                        "tagsOmitted"
+                      ]
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No file sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File exceeds the 10 MB limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The file is not an image that can be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "media": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The original image file: JPEG, PNG, WebP, GIF, HEIC, AVIF or TIFF. Max size 10MB."
+                  }
+                },
+                "required": [
+                  "media"
+                ]
               }
             }
           }
