@@ -772,7 +772,7 @@
         "tags": [
           "activity"
         ],
-        "description": "Get a list of recent activities.",
+        "description": "Get a list of recent activities, up to 100 per request. Page through older ones with `offset`.",
         "responses": {
           "200": {
             "description": "Successful response with a list of activities.",
@@ -1005,6 +1005,16 @@
                     "activities",
                     "success"
                   ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`limit` or `offset` is out of range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
                 }
               }
             }
@@ -1353,7 +1363,7 @@
         "tags": [
           "cases"
         ],
-        "description": "Read a case's interactive graph (nodes and edges). The case's interactive graph: nodes (linked searches, entities, notes, with canvas positions) and the edges connecting them. Writes are whole-document and sanitized server-side (invalid members are dropped, not rejected). API keys limited to specific features also need the `organizations` permission.",
+        "description": "Read a case's interactive graph (nodes and edges). The case's interactive graph: nodes (linked searches, entities, notes, with canvas positions) and the edges connecting them. Writes are whole-document and sanitized server-side (invalid members are dropped, not rejected). A graph holds up to 300 nodes and 600 edges; labels are cut to 200 characters and images must be http(s) URLs. API keys limited to specific features also need the `organizations` permission.",
         "responses": {
           "200": {
             "description": "The case graph.",
@@ -1470,7 +1480,7 @@
         "tags": [
           "cases"
         ],
-        "description": "Replace a case's interactive graph. Whole-document write: read the current graph first, apply your changes, and write it back. The case's interactive graph: nodes (linked searches, entities, notes, with canvas positions) and the edges connecting them. Writes are whole-document and sanitized server-side (invalid members are dropped, not rejected). API keys limited to specific features also need the `organizations` permission.",
+        "description": "Replace a case's interactive graph. Whole-document write: read the current graph first, apply your changes, and write it back. `meta` compares what was submitted with what was stored; `truncated` is true when anything was dropped or cut. The case's interactive graph: nodes (linked searches, entities, notes, with canvas positions) and the edges connecting them. Writes are whole-document and sanitized server-side (invalid members are dropped, not rejected). A graph holds up to 300 nodes and 600 edges; labels are cut to 200 characters and images must be http(s) URLs. API keys limited to specific features also need the `organizations` permission.",
         "responses": {
           "200": {
             "description": "The sanitized graph as stored.",
@@ -1557,6 +1567,53 @@
                         "nodes"
                       ]
                     },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "altered": {
+                          "type": "number"
+                        },
+                        "edges": {
+                          "type": "object",
+                          "properties": {
+                            "stored": {
+                              "type": "number"
+                            },
+                            "submitted": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "stored",
+                            "submitted"
+                          ]
+                        },
+                        "nodes": {
+                          "type": "object",
+                          "properties": {
+                            "stored": {
+                              "type": "number"
+                            },
+                            "submitted": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "stored",
+                            "submitted"
+                          ]
+                        },
+                        "truncated": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "altered",
+                        "edges",
+                        "nodes",
+                        "truncated"
+                      ]
+                    },
                     "success": {
                       "type": "boolean"
                     }
@@ -1564,6 +1621,7 @@
                   "required": [
                     "caseId",
                     "graph",
+                    "meta",
                     "success"
                   ]
                 }
@@ -11204,7 +11262,7 @@
           "socials"
         ],
         "summary": "Discord Search",
-        "description": "Look up a Discord user's profile and linked accounts. Includes Community Warnings when present: `reports` are filed against the account, while `mentions` are reports against other accounts that merely name it (context, not accusations); archived proof links in warnings are presigned and expire 7 days after the lookup \u2014 re-run the search for fresh links.",
+        "description": "Look up a Discord user's profile and linked accounts. Includes Community Warnings when present: `reports` are filed against the account, while `mentions` are reports against other accounts that merely name it (context, not accusations); archived proof links in warnings are presigned and expire 7 days after the lookup. Re-run the search for fresh links.",
         "responses": {
           "200": {
             "description": "Search successful",
@@ -15673,7 +15731,7 @@
           "socials"
         ],
         "summary": "Roblox Search",
-        "description": "Look up a Roblox profile, past usernames, and linked accounts. Includes Community Warnings when present: `reports` are filed against the account, while `mentions` are reports against other accounts that merely name it (context, not accusations); archived proof links in warnings are presigned and expire 7 days after the lookup \u2014 re-run the search for fresh links.",
+        "description": "Look up a Roblox profile, past usernames, and linked accounts. Includes Community Warnings when present: `reports` are filed against the account, while `mentions` are reports against other accounts that merely name it (context, not accusations); archived proof links in warnings are presigned and expire 7 days after the lookup. Re-run the search for fresh links.",
         "responses": {
           "200": {
             "description": "Search successful",
@@ -24950,6 +25008,16 @@
               }
             }
           },
+          "400": {
+            "description": "`limit` (1 to 200) or `offset` is out of range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedResponse"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Only owners and admins may view the audit log."
           },
@@ -25090,7 +25158,7 @@
         "tags": [
           "organizations"
         ],
-        "description": "Send credits from your balance to one or more organization members. Requires owner or admin role. API keys limited to specific features also need the `organizations` permission.",
+        "description": "Send credits from your balance to one or more organization members. `recipientMemberIds` are member ids from the members endpoint, not user ids. Failed requests carry a `code`: `INVALID_AMOUNT`, `NO_RECIPIENTS`, or `INSUFFICIENT_CREDITS` (with `required` and `available`). Requires owner or admin role. API keys limited to specific features also need the `organizations` permission.",
         "responses": {
           "200": {
             "description": "Credits sent.",
@@ -25119,7 +25187,40 @@
             }
           },
           "400": {
-            "description": "Validation error or insufficient credits."
+            "description": "Invalid amount, no matching recipients, or insufficient credits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "INSUFFICIENT_CREDITS",
+                        "INVALID_AMOUNT",
+                        "NO_RECIPIENTS"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "available": {
+                      "type": "number"
+                    },
+                    "required": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "error",
+                    "success"
+                  ]
+                }
+              }
+            }
           },
           "403": {
             "description": "Not permitted."
@@ -25146,7 +25247,9 @@
                 "type": "object",
                 "properties": {
                   "creditsEach": {
-                    "type": "number"
+                    "type": "integer",
+                    "maximum": 10000,
+                    "minimum": 1
                   },
                   "recipientMemberIds": {
                     "type": "array",
