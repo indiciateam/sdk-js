@@ -1445,6 +1445,9 @@
                                     "type": "number"
                                   },
                                   {
+                                    "type": "string"
+                                  },
+                                  {
                                     "type": "null"
                                   }
                                 ]
@@ -2682,6 +2685,9 @@
                                     "type": "number"
                                   },
                                   {
+                                    "type": "string"
+                                  },
+                                  {
                                     "type": "null"
                                   }
                                 ]
@@ -3040,6 +3046,9 @@
                                     "type": "number"
                                   },
                                   {
+                                    "type": "string"
+                                  },
+                                  {
                                     "type": "null"
                                   }
                                 ]
@@ -3181,10 +3190,24 @@
                           "type": "object",
                           "properties": {
                             "country_code": {
-                              "type": "string"
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "national_format": {
-                              "type": "string"
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             },
                             "phone_number": {
                               "type": "string"
@@ -3193,76 +3216,118 @@
                               "type": "boolean"
                             },
                             "line_type_intelligence": {
-                              "type": "object",
-                              "properties": {
-                                "carrier_name": {
-                                  "type": "string"
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "carrier_name": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "mobile_country_code": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "mobile_network_code": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "type": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "carrier_name",
+                                    "mobile_country_code",
+                                    "mobile_network_code",
+                                    "type"
+                                  ]
                                 },
-                                "mobile_country_code": {
-                                  "type": "string"
-                                },
-                                "mobile_network_code": {
-                                  "type": "string"
-                                },
-                                "type": {
-                                  "type": "string"
+                                {
+                                  "type": "null"
                                 }
-                              },
-                              "required": [
-                                "carrier_name",
-                                "mobile_country_code",
-                                "mobile_network_code",
-                                "type"
                               ]
                             },
                             "sms_pumping_risk": {
-                              "type": "object",
-                              "properties": {
-                                "number_blocked": {
-                                  "anyOf": [
-                                    {
-                                      "type": "boolean"
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "number_blocked": {
+                                      "anyOf": [
+                                        {
+                                          "type": "boolean"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
                                     },
-                                    {
-                                      "type": "null"
+                                    "number_blocked_date": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "number_blocked_last_3_months": {
+                                      "anyOf": [
+                                        {
+                                          "type": "boolean"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "carrier_risk_categories": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
                                     }
+                                  },
+                                  "required": [
+                                    "number_blocked",
+                                    "number_blocked_date",
+                                    "number_blocked_last_3_months"
                                   ]
                                 },
-                                "number_blocked_date": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ]
-                                },
-                                "number_blocked_last_3_months": {
-                                  "anyOf": [
-                                    {
-                                      "type": "boolean"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ]
-                                },
-                                "carrier_risk_categories": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ]
+                                {
+                                  "type": "null"
                                 }
-                              },
-                              "required": [
-                                "number_blocked",
-                                "number_blocked_date",
-                                "number_blocked_last_3_months"
                               ]
                             }
                           },
@@ -11178,7 +11243,14 @@
                                             "type": "string"
                                           },
                                           "name": {
-                                            "type": "string"
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
                                           },
                                           "position": {
                                             "type": "number"
@@ -20560,7 +20632,14 @@
                                 "type": "string"
                               },
                               "isp": {
-                                "type": "string"
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
                               },
                               "location": {
                                 "type": "object",
@@ -20589,7 +20668,14 @@
                                 }
                               },
                               "org": {
-                                "type": "string"
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
                               },
                               "os": {
                                 "anyOf": [
@@ -21431,9 +21517,6 @@
                           "common_name": {
                             "type": "string"
                           },
-                          "entry_timestamp": {
-                            "type": "string"
-                          },
                           "id": {
                             "type": "number"
                           },
@@ -21454,11 +21537,13 @@
                           },
                           "serial_number": {
                             "type": "string"
+                          },
+                          "entry_timestamp": {
+                            "type": "string"
                           }
                         },
                         "required": [
                           "common_name",
-                          "entry_timestamp",
                           "id",
                           "issuer_ca_id",
                           "issuer_name",
